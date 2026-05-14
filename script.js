@@ -97,18 +97,51 @@ drinkForm.addEventListener("submit", (event) => {
     return;
   }
 
+  formStatus.textContent = "Отправляю ответ...";
+
+  submitResponse(submission)
+    .then(() => {
+      saveSubmission(submission);
+      resetDrinkForm();
+      formStatus.textContent = "Готово! Ответ отправлен в Telegram.";
+      launchConfetti(120);
+    })
+    .catch(() => {
+      saveSubmission(submission);
+      resetDrinkForm();
+      formStatus.textContent = "Сохранил локально. Telegram-отправка недоступна.";
+    });
+});
+
+function saveSubmission(submission) {
   const stored = JSON.parse(localStorage.getItem("romanBirthdaySubmissions") || "[]");
   stored.push(submission);
   localStorage.setItem("romanBirthdaySubmissions", JSON.stringify(stored));
+}
 
+function resetDrinkForm() {
   drinkForm.reset();
   document.querySelectorAll(".drink-option").forEach((option) => {
     option.classList.remove("is-selected");
     option.setAttribute("aria-pressed", "false");
   });
-  formStatus.textContent = "Готово! Сохранил ответ локально.";
-  launchConfetti(120);
-});
+}
+
+async function submitResponse(submission) {
+  const response = await fetch("/api/telegram", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(submission),
+  });
+
+  if (!response.ok) {
+    throw new Error("Telegram submission failed");
+  }
+
+  return response.json();
+}
 
 const observer = new IntersectionObserver(
   (entries) => {
