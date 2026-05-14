@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="День рождения Романа 7 июня: барбекю в пансионате «Молодой пенсионер», детали встречи, вишлист и выбор напитка."
+    />
+    <title>День рождения Романа</title>
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="assets/bbq-ambient.svg" as="image" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <canvas class="confetti-canvas" id="confettiCanvas" aria-hidden="true"></canvas>
+
+    <header class="site-header" aria-label="Быстрая навигация">
+      <a class="brand" href="#hero" aria-label="В начало страницы">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>7 июня, воскресенье</span>
+      </a>
+      <nav class="nav-links" aria-label="Разделы страницы">
+        <a href="#details">Детали</a>
+        <a href="#wishlist">Вишлист</a>
+        <a href="#drinks">Напитки</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero section" id="hero">
+        <div class="ambient-image" aria-hidden="true"></div>
+        <div class="hero-orb orb-one" aria-hidden="true"></div>
+        <div class="hero-orb orb-two" aria-hidden="true"></div>
+        <div class="spark-field" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+
+        <div class="hero-content">
+          <h1>День рождения Романа</h1>
+          <p>7 июня, воскресенье — барбекю в пансионате «Молодой пенсионер»: гриль, пиво, вино и ранний летний закат</p>
+          <div class="hero-actions" aria-label="Основные действия">
+            <a class="button button-primary" href="#drinks">Я буду</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section details-section reveal" id="details">
+        <div class="section-copy">
+          <h2>Барбекю у летнего дома</h2>
+          <p>
+            Друзья, приглашаю вас отметить мой день рождения 7 июня в пансионате
+            «Молодой пенсионер». Будет гриль, мясо и закуски, пиво, вино,
+            приятная компания и спокойный летний вечер на свежем воздухе.
+          </p>
+        </div>
+
+        <div class="details-grid" aria-label="Детали мероприятия">
+          <article class="glass-card detail-card">
+            <span class="card-icon" aria-hidden="true">☀</span>
+            <h3>Дата</h3>
+            <p>7 июня, воскресенье</p>
+          </article>
+          <article class="glass-card detail-card">
+            <span class="card-icon" aria-hidden="true">◷</span>
+            <h3>Время</h3>
+            <p>С 13:00 до 23:00</p>
+          </article>
+          <article class="glass-card detail-card">
+            <span class="card-icon" aria-hidden="true">⌂</span>
+            <h3>Место</h3>
+            <p>Пансионат «Молодой пенсионер»</p>
+          </article>
+          <article class="glass-card detail-card">
+            <span class="card-icon" aria-hidden="true">🔥</span>
+            <h3>Формат</h3>
+            <p>Барбекю, гриль, пиво, вино, общение</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section location-section reveal" id="location">
+        <div class="location-card glass-card">
+          <div class="location-visual" aria-hidden="true">
+            <div class="map-glow"></div>
+            <div class="map-line line-a"></div>
+            <div class="map-line line-b"></div>
+            <div class="map-pin"></div>
+          </div>
+          <div class="location-content">
+            <h2>Пансионат «Молодой пенсионер»</h2>
+            <p>МО, Путилково, Путилковское шоссе, дом 132</p>
+            <a class="button button-secondary" href="https://yandex.ru/maps/-/CPgFvFZr" target="_blank" rel="noopener noreferrer">
+              Открыть на карте
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wishlist-section reveal" id="wishlist">
+        <div class="wishlist-panel">
+          <div>
+            <h2>Вишлист</h2>
+            <p>
+              Если хочется подарить что-то полезное — внизу есть ссылка на мой
+              вишлист. Пожалуйста, бронируйте подарок в списке, чтобы подарки не
+              повторялись.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section drinks-section reveal" id="drinks">
+        <div class="section-copy">
+          <h2>Какой напиток предпочитаешь?</h2>
+          <p>
+            Выбери напиток, добавь имя и, если хочется, пару пожеланий. Данные
+            сохранятся локально в браузере и будут готовы для подключения к Google
+            Sheets, Supabase, Airtable, Telegram-боту или email.
+          </p>
+        </div>
+
+        <form class="glass-card drinks-form" id="drinkForm">
+          <fieldset>
+            <legend>Выбор напитка</legend>
+            <div class="drink-grid" id="drinkGrid">
+              <button class="drink-option" type="button" data-drink="Пиво">
+                <span aria-hidden="true">🍺</span>
+                <strong>Пиво</strong>
+              </button>
+              <button class="drink-option" type="button" data-drink="Красное вино">
+                <span aria-hidden="true">🍷</span>
+                <strong>Красное вино</strong>
+              </button>
+              <button class="drink-option" type="button" data-drink="Белое вино">
+                <span aria-hidden="true">🥂</span>
+                <strong>Белое вино</strong>
+              </button>
+              <button class="drink-option" type="button" data-drink="Шампанское">
+                <span aria-hidden="true">🍾</span>
+                <strong>Шампанское</strong>
+              </button>
+              <button class="drink-option" type="button" data-drink="Просекко">
+                <span aria-hidden="true">✨</span>
+                <strong>Просекко</strong>
+              </button>
+              <button class="drink-option" type="button" data-drink="Водка">
+                <span aria-hidden="true">❄</span>
+                <strong>Водка</strong>
+              </button>
+              <button class="drink-option" type="button" data-drink="Виски">
+                <span aria-hidden="true">🥃</span>
+                <strong>Виски</strong>
+              </button>
+              <button class="drink-option" type="button" data-drink="Джин">
+                <span aria-hidden="true">🌿</span>
+                <strong>Джин</strong>
+              </button>
+            </div>
+          </fieldset>
+
+          <div class="form-grid">
+            <label>
+              <span>Имя</span>
+              <input name="name" type="text" autocomplete="name" required placeholder="Как тебя записать?" />
+            </label>
+            <label>
+              <span>Выбор напитка</span>
+              <input id="drinkInput" name="drink" type="text" required readonly placeholder="Выбери карточку выше" />
+            </label>
+            <label class="wide-field">
+              <span>Комментарий / пожелания</span>
+              <textarea name="comment" rows="4" placeholder="Можно оставить пустым"></textarea>
+            </label>
+          </div>
+
+          <div class="form-footer">
+            <button class="button button-primary" type="submit">Отправить</button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="section final-section reveal" id="final">
+        <div class="final-card">
+          <h2>Буду рад видеть вас 7 июня. Давайте сделаем этот вечер классным!</h2>
+          <div class="final-actions" aria-label="Финальные действия">
+            <a class="button button-primary" href="#drinks">Подтвердить участие</a>
+            <a class="button button-secondary" href="https://podarkus.ru/list/2170025" target="_blank" rel="noopener noreferrer">
+              Открыть вишлист
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
