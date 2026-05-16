@@ -6,6 +6,10 @@ const revealItems = document.querySelectorAll(".reveal");
 const canvas = document.querySelector("#confettiCanvas");
 const ctx = canvas.getContext("2d");
 
+// Replace with your deployed Google Apps Script Web App URL
+const GOOGLE_SCRIPT_URL =
+  "https://script.google.com/macros/s/AKfycbzGGuoODClx_T1JW8HrX0vau95aXscgpFcIdPcFqq14XBOgjN36MCEouQtHlCUDVl5P/exec";
+
 let confetti = [];
 let confettiFrame = null;
 
@@ -84,15 +88,17 @@ drinkGrid.addEventListener("click", (event) => {
 drinkForm.addEventListener("submit", (event) => {
   event.preventDefault();
 
-  const formData = new FormData(drinkForm);
+  const name = drinkForm.elements.name.value.trim();
+  const selectedDrink = drinkInput.value.trim();
+  const comment = drinkForm.elements.comment.value.trim();
   const submission = {
-    name: formData.get("name").trim(),
-    drink: formData.get("drink").trim(),
-    comment: formData.get("comment").trim(),
-    createdAt: new Date().toISOString(),
+    name,
+    drink: selectedDrink,
+    comment,
+    submittedAt: new Date().toISOString(),
   };
 
-  if (!submission.name || !submission.drink) {
+  if (!name || !selectedDrink) {
     formStatus.textContent = "Добавь имя и выбери напиток.";
     return;
   }
@@ -103,13 +109,11 @@ drinkForm.addEventListener("submit", (event) => {
     .then(() => {
       saveSubmission(submission);
       resetDrinkForm();
-      formStatus.textContent = "Готово! Ответ отправлен в Telegram.";
+      formStatus.textContent = "Спасибо! Ответ успешно отправлен 🎉";
       launchConfetti(120);
     })
     .catch(() => {
-      saveSubmission(submission);
-      resetDrinkForm();
-      formStatus.textContent = "Сохранил локально. Telegram-отправка недоступна.";
+      formStatus.textContent = "Не удалось отправить ответ. Попробуйте позже.";
     });
 });
 
@@ -128,19 +132,24 @@ function resetDrinkForm() {
 }
 
 async function submitResponse(submission) {
-  const response = await fetch("/api/telegram", {
+  const response = await fetch(GOOGLE_SCRIPT_URL, {
     method: "POST",
     headers: {
-      "Content-Type": "application/json",
+      "Content-Type": "text/plain;charset=utf-8",
     },
-    body: JSON.stringify(submission),
+    body: JSON.stringify({
+      name: submission.name,
+      drink: submission.drink,
+      comment: submission.comment,
+      submittedAt: submission.submittedAt,
+    }),
   });
 
   if (!response.ok) {
-    throw new Error("Telegram submission failed");
+    throw new Error("Google Apps Script submission failed");
   }
 
-  return response.json();
+  return response.text();
 }
 
 const observer = new IntersectionObserver(

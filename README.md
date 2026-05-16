@@ -1,25 +1,18 @@
 # hblanding
 HB ROMAN
 
-## Telegram form setup
+## Form setup
 
-The frontend posts form submissions to `/api/telegram`. The bot token must stay
-on the server side and should be configured as an environment variable on the
-hosting provider.
+The site is fully static. The form sends direct POST requests to a deployed
+Google Apps Script Web App URL.
 
-Required environment variables:
+Set the URL in [script.js](C:/Users/romen/Documents/Codex/2026-05-13/create-a-modern-stylish-responsive-landing/script.js):
 
-```env
-TELEGRAM_BOT_TOKEN=your_bot_token
-TELEGRAM_CHAT_ID=your_chat_id
+```js
+// Replace with your deployed Google Apps Script Web App URL
+const GOOGLE_SCRIPT_URL = "PASTE_GOOGLE_SCRIPT_URL_HERE";
 ```
 
-To get `TELEGRAM_CHAT_ID`:
-
-1. Send `/start` to the bot or add the bot to the target chat/group.
-2. Open `https://api.telegram.org/bot<TELEGRAM_BOT_TOKEN>/getUpdates`.
-3. Copy the `message.chat.id` value and set it as `TELEGRAM_CHAT_ID`.
-
-This API route is compatible with Vercel serverless functions. GitHub Pages
-serves static files only, so Telegram sending requires a host with serverless
-API support.
+The request uses `Content-Type: text/plain;charset=utf-8` so it stays a simple
+CORS-safe request for Google Apps Script and works on regular FTP hosting
+without Node.js or server-side APIs.
