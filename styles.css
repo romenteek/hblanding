@@ -768,6 +768,10 @@ textarea::placeholder {
     width: min(calc(100% - 18px), var(--max));
   }
 
+  .hero.section {
+    width: 100%;
+  }
+
   .brand {
     padding-right: 4px;
   }
@@ -789,10 +793,11 @@ textarea::placeholder {
   .hero {
     min-height: 88svh;
     align-items: center;
-    padding: 104px 16px 44px;
+    padding: 104px 0 44px;
   }
 
   .hero-content {
+    width: min(calc(100% - 24px), 1050px);
     gap: 18px;
     padding-top: 0;
   }
