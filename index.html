@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="День рождения Романа 7 июня: барбекю в пансионате «Молодой пенсионер», детали встречи, вишлист и выбор напитка."
+      content="Roman's Day 7 июня: барбекю в пансионате «Молодой предпенсионер», детали встречи, вишлист и выбор напитка."
     />
-    <title>День рождения Романа</title>
+    <title>Roman's Day</title>
     <link rel="icon" href="data:," />
     <link rel="preload" href="assets/bbq-ambient.svg" as="image" />
     <link rel="stylesheet" href="styles.css" />
@@ -22,7 +22,7 @@
       </a>
       <nav class="nav-links" aria-label="Разделы страницы">
         <a href="#details">Детали</a>
-        <a href="#wishlist">Вишлист</a>
+        <a href="#location">Место</a>
         <a href="#drinks">Напитки</a>
       </nav>
     </header>
@@ -37,8 +37,8 @@
         </div>
 
         <div class="hero-content">
-          <h1>День рождения Романа</h1>
-          <p>7 июня, воскресенье — барбекю в пансионате «Молодой пенсионер»: гриль, пиво, вино и ранний летний закат</p>
+          <h1>Roman's Day</h1>
+          <p>7 июня, воскресенье — встречаемся в пансионате «Молодой предпенсионер», чтобы провести вместе хороший летний день</p>
           <div class="hero-actions" aria-label="Основные действия">
             <a class="button button-primary" href="#drinks">Я буду</a>
           </div>
@@ -47,11 +47,11 @@
 
       <section class="section details-section reveal" id="details">
         <div class="section-copy">
-          <h2>Барбекю у летнего дома</h2>
+          <h2>Барбекю в пансионате</h2>
           <p>
             Друзья, приглашаю вас отметить мой день рождения 7 июня в пансионате
-            «Молодой пенсионер». Будет гриль, мясо и закуски, пиво, вино,
-            приятная компания и спокойный летний вечер на свежем воздухе.
+            «Молодой предпенсионер». Проведем вместе этот день на свежем
+            воздухе, без спешки и лишней суеты.
           </p>
         </div>
 
@@ -69,12 +69,12 @@
           <article class="glass-card detail-card">
             <span class="card-icon" aria-hidden="true">⌂</span>
             <h3>Место</h3>
-            <p>Пансионат «Молодой пенсионер»</p>
+            <p>Пансионат «Молодой предпенсионер»</p>
           </article>
           <article class="glass-card detail-card">
             <span class="card-icon" aria-hidden="true">🔥</span>
             <h3>Формат</h3>
-            <p>Барбекю, гриль, пиво, вино, общение</p>
+            <p>Летняя встреча на свежем воздухе</p>
           </article>
         </div>
       </section>
@@ -88,7 +88,7 @@
             <div class="map-pin"></div>
           </div>
           <div class="location-content">
-            <h2>Пансионат «Молодой пенсионер»</h2>
+            <h2>Пансионат «Молодой предпенсионер»</h2>
             <p>МО, Путилково, Путилковское шоссе, дом 132</p>
             <a class="button button-secondary" href="https://yandex.ru/maps/-/CPgFvFZr" target="_blank" rel="noopener noreferrer">
               Открыть на карте
@@ -97,26 +97,12 @@
         </div>
       </section>
 
-      <section class="section wishlist-section reveal" id="wishlist">
-        <div class="wishlist-panel">
-          <div>
-            <h2>Вишлист</h2>
-            <p>
-              Если хочется подарить что-то полезное — внизу есть ссылка на мой
-              вишлист. Пожалуйста, бронируйте подарок в списке, чтобы подарки не
-              повторялись.
-            </p>
-          </div>
-        </div>
-      </section>
-
       <section class="section drinks-section reveal" id="drinks">
         <div class="section-copy">
           <h2>Какой напиток предпочитаешь?</h2>
           <p>
-            Выбери напиток, добавь имя и, если хочется, пару пожеланий. Данные
-            сохранятся локально в браузере и будут готовы для подключения к Google
-            Sheets, Supabase, Airtable, Telegram-боту или email.
+            Если планируешь быть, выбери напиток, укажи имя и при желании оставь
+            комментарий. Так я пойму, что тебя ждать.
           </p>
         </div>
 
@@ -144,10 +130,6 @@
                 <span aria-hidden="true">✨</span>
                 <strong>Просекко</strong>
               </button>
-              <button class="drink-option" type="button" data-drink="Водка">
-                <span aria-hidden="true">❄</span>
-                <strong>Водка</strong>
-              </button>
               <button class="drink-option" type="button" data-drink="Виски">
                 <span aria-hidden="true">🥃</span>
                 <strong>Виски</strong>
@@ -155,6 +137,10 @@
               <button class="drink-option" type="button" data-drink="Джин">
                 <span aria-hidden="true">🌿</span>
                 <strong>Джин</strong>
+              </button>
+              <button class="drink-option" type="button" data-drink="Свой вариант">
+                <span aria-hidden="true">✍️</span>
+                <strong>Свой вариант</strong>
               </button>
             </div>
           </fieldset>
@@ -170,7 +156,7 @@
             </label>
             <label class="wide-field">
               <span>Комментарий / пожелания</span>
-              <textarea name="comment" rows="4" placeholder="Можно оставить пустым"></textarea>
+              <textarea name="comment" rows="4" placeholder="Если выбрал свой вариант, напиши его здесь. Можно оставить пустым"></textarea>
             </label>
           </div>
 
@@ -183,7 +169,11 @@
 
       <section class="section final-section reveal" id="final">
         <div class="final-card">
-          <h2>Буду рад видеть вас 7 июня. Давайте сделаем этот вечер классным!</h2>
+          <h2>Буду рад видеть вас 7 июня. Давайте сделаем этот день классным!</h2>
+          <p class="final-copy">
+            Если хочется подарить что-то полезное — вот мой вишлист. Пожалуйста,
+            бронируйте подарок в списке, чтобы подарки не повторялись.
+          </p>
           <div class="final-actions" aria-label="Финальные действия">
             <a class="button button-primary" href="#drinks">Подтвердить участие</a>
             <a class="button button-secondary" href="https://podarkus.ru/list/2170025" target="_blank" rel="noopener noreferrer">

@@ -343,7 +343,6 @@ textarea:focus-visible {
 
 .details-section,
 .location-section,
-.wishlist-section,
 .drinks-section,
 .final-section {
   padding: 76px 0;
@@ -356,6 +355,11 @@ textarea:focus-visible {
   margin-bottom: 34px;
 }
 
+.details-section .section-copy,
+.drinks-section .section-copy {
+  max-width: 680px;
+}
+
 h2 {
   margin: 0;
   font-size: clamp(2rem, 5vw, 4.2rem);
@@ -365,13 +369,14 @@ h2 {
 }
 
 .section-copy p,
-.wishlist-panel p,
 .location-content p,
-.final-card h2 {
+.final-card h2,
+.final-copy {
   margin: 0;
   color: var(--muted);
   font-size: clamp(1rem, 2.1vw, 1.22rem);
   line-height: 1.7;
+  text-wrap: pretty;
 }
 
 .details-grid {
@@ -516,25 +521,6 @@ h2 {
   justify-items: start;
   gap: 18px;
   padding: clamp(28px, 6vw, 58px);
-}
-
-.wishlist-panel {
-  display: grid;
-  gap: 28px;
-  padding: clamp(28px, 7vw, 64px);
-  border: 1px solid rgba(255, 213, 138, 0.28);
-  border-radius: var(--radius-lg);
-  background:
-    radial-gradient(circle at 88% 24%, rgba(255, 213, 138, 0.24), transparent 18rem),
-    radial-gradient(circle at 20% 84%, rgba(240, 90, 42, 0.22), transparent 22rem),
-    linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
-  box-shadow: var(--shadow);
-}
-
-.wishlist-panel div {
-  display: grid;
-  max-width: 780px;
-  gap: 16px;
 }
 
 .drinks-form {
@@ -715,6 +701,10 @@ textarea::placeholder {
   color: var(--text);
 }
 
+.final-copy {
+  max-width: 760px;
+}
+
 .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -769,11 +759,6 @@ textarea::placeholder {
 
   .location-card {
     grid-template-columns: 1fr;
-  }
-
-  .wishlist-panel {
-    align-items: flex-start;
-    flex-direction: column;
   }
 }
 
@@ -840,7 +825,6 @@ textarea::placeholder {
 
   .details-section,
   .location-section,
-  .wishlist-section,
   .drinks-section,
   .final-section {
     padding: 54px 0;
